@@ -228,6 +228,14 @@ pub fn add(
         }
     }
 
+    // MessagePack - for Neovim RPC communication
+    if (b.lazyDependency("msgpack", .{
+        .target = target,
+        .optimize = optimize,
+    })) |msgpack_dep| {
+        step.root_module.addImport("msgpack", msgpack_dep.module("msgpack"));
+    }
+
     // Glslang
     if (b.lazyDependency("glslang", .{
         .target = target,

@@ -911,6 +911,73 @@ bool ghostty_inspector_metal_shutdown(ghostty_inspector_t);
 // Don't use these unless you know what you're doing.
 void ghostty_set_window_background_blur(ghostty_app_t, void*);
 
+//-------------------------------------------------------------------
+// Editor Surface API - Embedded Neovim
+//
+// These APIs provide support for creating editor surfaces that embed
+// a Neovim instance instead of a traditional PTY. This enables
+// hybrid terminal/IDE functionality.
+
+typedef void* ghostty_editor_surface_t;
+
+typedef struct {
+    uint32_t width;
+    uint32_t height;
+    const char* working_directory;  // nullable
+    const char* file_to_open;       // nullable
+} ghostty_editor_config_s;
+
+// Create a new editor surface (embeds Neovim)
+ghostty_editor_surface_t ghostty_editor_surface_new(
+    ghostty_app_t app,
+    const ghostty_editor_config_s* config
+);
+
+// Free an editor surface
+void ghostty_editor_surface_free(ghostty_editor_surface_t surface);
+
+// Open a file in the editor
+void ghostty_editor_open_file(
+    ghostty_editor_surface_t surface,
+    const char* path
+);
+
+// Open a directory in the editor
+void ghostty_editor_open_directory(
+    ghostty_editor_surface_t surface,
+    const char* path
+);
+
+// Execute a Neovim command
+void ghostty_editor_command(
+    ghostty_editor_surface_t surface,
+    const char* command
+);
+
+// Draw the editor surface
+void ghostty_editor_surface_draw(ghostty_editor_surface_t surface);
+
+// Resize the editor surface
+void ghostty_editor_surface_set_size(
+    ghostty_editor_surface_t surface,
+    uint32_t width,
+    uint32_t height
+);
+
+// Forward key input to the editor
+bool ghostty_editor_surface_key(
+    ghostty_editor_surface_t surface,
+    ghostty_input_key_s key
+);
+
+// Forward mouse input to the editor
+void ghostty_editor_surface_mouse_button(
+    ghostty_editor_surface_t surface,
+    ghostty_input_mouse_state_e state,
+    ghostty_input_mouse_button_e button,
+    ghostty_input_mods_e mods
+);
+
 #ifdef __cplusplus
 }
 #endif

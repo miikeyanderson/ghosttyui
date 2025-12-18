@@ -99,3 +99,113 @@ export fn ghostty_info() Info {
 export fn ghostty_translate(msgid: [*:0]const u8) [*:0]const u8 {
     return internal_os.i18n._(msgid);
 }
+
+//-------------------------------------------------------------------
+// Editor Surface API - Embedded Neovim
+//
+// These are stub implementations for the editor surface API.
+// Full implementation requires integrating the editor module
+// with Ghostty's App and Surface architecture.
+
+/// ghostty_editor_config_s
+const EditorConfig = extern struct {
+    width: u32,
+    height: u32,
+    working_directory: ?[*:0]const u8,
+    file_to_open: ?[*:0]const u8,
+};
+
+/// Create a new editor surface (embeds Neovim)
+/// TODO: Implement full integration with editor.Editor module
+export fn ghostty_editor_surface_new(
+    app: *anyopaque,
+    config: *const EditorConfig,
+) ?*anyopaque {
+    _ = app;
+    _ = config;
+    std.log.warn("ghostty_editor_surface_new: stub implementation - not yet functional", .{});
+    return null;
+}
+
+/// Free an editor surface
+/// TODO: Implement full cleanup
+export fn ghostty_editor_surface_free(surface: *anyopaque) void {
+    _ = surface;
+    std.log.warn("ghostty_editor_surface_free: stub implementation", .{});
+}
+
+/// Open a file in the editor
+/// TODO: Send nvim_command via RPC
+export fn ghostty_editor_open_file(
+    surface: *anyopaque,
+    path: [*:0]const u8,
+) void {
+    _ = surface;
+    _ = path;
+    std.log.warn("ghostty_editor_open_file: stub implementation", .{});
+}
+
+/// Open a directory in the editor
+/// TODO: Send nvim_command via RPC
+export fn ghostty_editor_open_directory(
+    surface: *anyopaque,
+    path: [*:0]const u8,
+) void {
+    _ = surface;
+    _ = path;
+    std.log.warn("ghostty_editor_open_directory: stub implementation", .{});
+}
+
+/// Execute a Neovim command
+/// TODO: Send nvim_command via RPC
+export fn ghostty_editor_command(
+    surface: *anyopaque,
+    command: [*:0]const u8,
+) void {
+    _ = surface;
+    _ = command;
+    std.log.warn("ghostty_editor_command: stub implementation", .{});
+}
+
+/// Draw the editor surface
+/// TODO: Implement rendering
+export fn ghostty_editor_surface_draw(surface: *anyopaque) void {
+    _ = surface;
+}
+
+/// Resize the editor surface
+/// TODO: Call nvim_ui_try_resize via RPC
+export fn ghostty_editor_surface_set_size(
+    surface: *anyopaque,
+    width: u32,
+    height: u32,
+) void {
+    _ = surface;
+    _ = width;
+    _ = height;
+}
+
+/// Forward key input to the editor
+/// TODO: Translate to Neovim notation and send via nvim_input
+export fn ghostty_editor_surface_key(
+    surface: *anyopaque,
+    key: *anyopaque,
+) bool {
+    _ = surface;
+    _ = key;
+    return false;
+}
+
+/// Forward mouse input to the editor
+/// TODO: Send via nvim_input_mouse
+export fn ghostty_editor_surface_mouse_button(
+    surface: *anyopaque,
+    mouse_state: c_int,
+    button: c_int,
+    mods: c_int,
+) void {
+    _ = surface;
+    _ = mouse_state;
+    _ = button;
+    _ = mods;
+}

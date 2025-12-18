@@ -8,6 +8,9 @@
 
 /* Begin PBXBuildFile section */
 		29C15B1D2CDC3B2900520DD4 /* bat in Resources */ = {isa = PBXBuildFile; fileRef = 29C15B1C2CDC3B2000520DD4 /* bat */; };
+		444D6D522EF42D9F00DDF309 /* EditorController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 444D6D4F2EF42D9F00DDF309 /* EditorController.swift */; };
+		444D6D532EF42D9F00DDF309 /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 444D6D502EF42D9F00DDF309 /* EditorView.swift */; };
+		444D6D552EF42E3100DDF309 /* EditorSurfaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 444D6D542EF42E3100DDF309 /* EditorSurfaceView.swift */; };
 		55154BE02B33911F001622DC /* ghostty in Resources */ = {isa = PBXBuildFile; fileRef = 55154BDF2B33911F001622DC /* ghostty */; };
 		552964E62B34A9B400030505 /* vim in Resources */ = {isa = PBXBuildFile; fileRef = 552964E52B34A9B400030505 /* vim */; };
 		857F63812A5E64F200CA4815 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 857F63802A5E64F200CA4815 /* MainMenu.xib */; };
@@ -153,6 +156,9 @@
 /* Begin PBXFileReference section */
 		29C15B1C2CDC3B2000520DD4 /* bat */ = {isa = PBXFileReference; lastKnownFileType = folder; name = bat; path = "../zig-out/share/bat"; sourceTree = "<group>"; };
 		3B39CAA42B33949B00DABEB8 /* GhosttyReleaseLocal.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GhosttyReleaseLocal.entitlements; sourceTree = "<group>"; };
+		444D6D4F2EF42D9F00DDF309 /* EditorController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorController.swift; sourceTree = "<group>"; };
+		444D6D502EF42D9F00DDF309 /* EditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorView.swift; sourceTree = "<group>"; };
+		444D6D542EF42E3100DDF309 /* EditorSurfaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorSurfaceView.swift; sourceTree = "<group>"; };
 		55154BDF2B33911F001622DC /* ghostty */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ghostty; path = "../zig-out/share/ghostty"; sourceTree = "<group>"; };
 		552964E52B34A9B400030505 /* vim */ = {isa = PBXFileReference; lastKnownFileType = folder; name = vim; path = "../zig-out/share/vim"; sourceTree = "<group>"; };
 		857F63802A5E64F200CA4815 /* MainMenu.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainMenu.xib; sourceTree = "<group>"; };
@@ -309,6 +315,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		444D6D512EF42D9F00DDF309 /* Editor */ = {
+			isa = PBXGroup;
+			children = (
+				444D6D4F2EF42D9F00DDF309 /* EditorController.swift */,
+				444D6D502EF42D9F00DDF309 /* EditorView.swift */,
+			);
+			path = Editor;
+			sourceTree = "<group>";
+		};
 		A51BFC1C2B2FB5AB00E92F16 /* About */ = {
 			isa = PBXGroup;
 			children = (
@@ -330,6 +345,7 @@
 		A53426362A7DC53000EBB7A2 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				444D6D512EF42D9F00DDF309 /* Editor */,
 				A5CBD0672CA2704E0017A1AE /* Global Keybinds */,
 				A56D58872ACDE6BE00508D2C /* Services */,
 				A59630982AEE1C4400D64628 /* Terminal */,
@@ -434,6 +450,7 @@
 		A54CD6ED299BEB14008C95BB /* Sources */ = {
 			isa = PBXGroup;
 			children = (
+				444D6D542EF42E3100DDF309 /* EditorSurfaceView.swift */,
 				A53D0C912B53B41900305CE6 /* App */,
 				A53426362A7DC53000EBB7A2 /* Features */,
 				A534263D2A7DCBB000EBB7A2 /* Helpers */,
@@ -799,6 +816,8 @@
 				A5874D9D2DAD786100E83852 /* NSWindow+Extension.swift in Sources */,
 				A54D786C2CA7978E001B19B1 /* BaseTerminalController.swift in Sources */,
 				A58636732DF4813400E04A10 /* UndoManager+Extension.swift in Sources */,
+				444D6D522EF42D9F00DDF309 /* EditorController.swift in Sources */,
+				444D6D532EF42D9F00DDF309 /* EditorView.swift in Sources */,
 				A59FB5CF2AE0DB50009128F3 /* InspectorView.swift in Sources */,
 				CFBB5FEA2D231E5000FD62EE /* QuickTerminalSpaceBehavior.swift in Sources */,
 				A54B0CE92D0CECD100CBEFF8 /* ColorizedGhosttyIconView.swift in Sources */,
@@ -840,6 +859,7 @@
 				A52FFF5D2CAB4D08000C6A5B /* NSScreen+Extension.swift in Sources */,
 				A53426352A7DA53D00EBB7A2 /* AppDelegate.swift in Sources */,
 				A5CBD0582C9F30960017A1AE /* Cursor.swift in Sources */,
+				444D6D552EF42E3100DDF309 /* EditorSurfaceView.swift in Sources */,
 				A5A6F72A2CC41B8900B232A5 /* AppInfo.swift in Sources */,
 				A52FFF5B2CAA54B1000C6A5B /* FullscreenMode+Extension.swift in Sources */,
 				A5333E222B5A2128008AEFF7 /* SurfaceView_AppKit.swift in Sources */,
